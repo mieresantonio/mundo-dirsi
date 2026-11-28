@@ -1048,3 +1048,95 @@ sin crear repos desde aquí.
 - M1r: encargo de reflejar el método en la descripción de mundo-dirsi / introducción ampliada + huella en este LOG.
 - FI-candidato: no.
 - refutación: 2 agentes revisores, 0 refutadas; 1 condición aplicada (marco «El sistema que este repositorio documenta…» para no chocar con «Alcance»).
+
+## 2026-11-27 — Auditoría GD-001 de GrowData
+
+- Encargo de Julio (26 nov): auditoría técnica de GrowData
+  (repo privado, rama por defecto master),
+  primer trabajo de Antonio como colaborador. Plazo: 3 dic 2026.
+  Entregada el 27 nov ~01:20 por WhatsApp (2 mensajes corregidos
+  + enlace a la rama), antes de plazo.
+- Método: 5 fases + revisión adversarial + correcciones. Fases 1–2
+  con agentes gratuitos de la laptop (OpenCode serve + FreeLLMAPI);
+  fases 3–5 con Opus 5.5 (Claude Code, Pro pagado por Julio);
+  revisión adversarial con una sesión nueva de Opus 5.5.
+- Alcance: rama auditoria-gd-001, carpeta AUDITORIA-GD-001/,
+  11 archivos (5 informes 00 + 6 entregables 01–06). Commit
+  4d8173f (27 nov ~00:40, 9 archivos: 3 nuevos + 6 modificados;
+  los otros 2 venían de commits anteriores de la rama). Push
+  verificado 27 nov ~01:15 (ls-remote = 4d8173f; master intacto
+  en 4a45334; el HEAD 5ea3962 es posterior (verificado 27 nov
+  17:25–17:27): 14 commits después de 4a45334). Corrección
+  e60c48f (27 nov ~01:40: línea 208 de
+  00-diseno-y-escalabilidad.md, octet_length en vez de
+  pg_column_size). Nada se escribió en master.
+- Hallazgos (verificados de primera mano): 9 de seguridad (S-01–S-09,
+  1 crítico), 3 de comportamiento (B-01–B-03) y 3 de escalabilidad
+  (E-01–E-03, altos). P0: S-01, S-03, E-02, U-05c. npm test 51/51
+  en verde. La documentación contradice al código en 12 puntos.
+  El detalle de cada hallazgo vive en la rama auditoria-gd-001
+  (repo privado), no en este registro público.
+- Revisión adversarial (27 nov ~00:30, Opus 5.5 nuevo): los 6
+  entregables aprobados con correcciones, ninguno rechazado.
+  Correcciones R-01–R-16 aplicadas (27 nov ~00:40).
+- Lección 1 — Hechos exactos con sus números, en el momento
+  (27 nov, observado, confirmada: segundo uso en GD-002 Fase 2,
+  conteos separados). El checklist pre-push de
+  Dirsi esperaba 11 archivos en `git show --stat HEAD`; el
+  commit 4d8173f tocó 9 (3 nuevos + 6 modificados) y la rama
+  tiene 11. Antonio lo señaló (27 nov 11:52–12:03). Forma
+  aplicable: `git show --stat HEAD` muestra solo los cambios
+  de ese commit, no el contenido de la rama; registrar siempre
+  los dos números por separado, con sus cifras exactas, en el
+  momento. Orden permanente de Antonio (27 nov ~12:05):
+  «Siempre cada vez que se haga algo importante y que sean
+  hechos sin importar qué, tienes que actualizar el sistema
+  para que no tengas sesgos y errores así». Lección asociada
+  demostrada en la misma sesión: si el papel de trabajo (los
+  informes 00) se publica junto al entregable, la corrección
+  va también ahí (por eso se corrigió el 00 y no bastó con
+  que el 05 ya estuviera bien).
+- Lección 2 — Verificar contra fuentes primarias antes de
+  sintetizar (27 nov, observado, confirmada: segunda
+  ocurrencia de la lección fundadora del 26 oct). La capa de
+  revisión (6 agentes + adversarial) pilló errores reales
+  antes de que llegaran a Julio: E-01 no es P0 (los P0 son
+  S-01, S-03, E-02, U-05c); «los pagos cuadran» falso como
+  resumen; la consulta pg_column_size mide comprimido y el
+  límite de 1 MB es sobre JSON sin comprimir (R-03); y un
+  enlace 404 sin push. Forma aplicable: ninguna cifra ni
+  afirmación entra en un entregable sin su fuente primaria
+  leída de primera mano; los resúmenes de segunda mano
+  fabrican contenido.
+- Observaciones demostradas: el puente laptop↔Opus funcionó
+  de punta a punta (fases 1–2 por la laptop, fases 3–5 por
+  Opus en Claude Code); las cuotas gratis se agotan a mitad
+  de tarea (openrouter::free «Restante 0», rate limited,
+  26 nov ~20:20–20:23, tras ~290k tokens de entrada en fases 1–2),
+  así que las fases pesadas se planean con el motor de pago
+  desde el inicio.
+- Nota sobre «las 2 lecciones»: la opción ofrecida a Antonio
+  el 27 nov 11:52 («Sí, déjalo escrito») nombraba «las 2
+  lecciones» sin nombrar el par, y la nota de pendientes
+  lista tres observaciones demostradas. Esta huella
+  registra las dos lecciones que la autorización nombra, con
+  su evidencia, y recoge la tercera observación (cuotas
+  gratis) aparte. El par no se inventa: cada lección lleva
+  su evidencia.
+- Autorización y condición: Antonio condicionó la huella a
+  verificar primero que el sistema local está actualizado
+  (27 nov ~12:00: 5 copias limpias; mundo-dirsi en 1eea1dd,
+  igual que el HEAD remoto; la laptop quedó pendiente de
+  re-verificación a mediodía). Autorizó escribirla el 28 nov
+  18:30 («Deja huella en el mundo dirsi en lo que tu
+  consideres»).
+- M1r: Antonio autorizó la huella el 28 nov 18:30 / la
+  auditoría GD-001 queda registrada en este log con sus
+  cifras y lecciones; nada más cambió en el repo.
+- FI-candidato: no — la confusión 11/9 se cazó antes de
+  entregar; el informe a Julio llevaba las cifras correctas.
+- refutación: revisión por 2 agentes (hechos; presentación) —
+  ambas APROBADO CON CORRECCIONES: 1 hora refutada (C-01),
+  hallazgos redactados por C1 (sin autorización de Julio
+  para el detalle), estados de lecciones justificados;
+  0 hallazgos técnicos refutados.
