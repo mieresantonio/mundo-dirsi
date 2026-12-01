@@ -1213,3 +1213,63 @@ sin crear repos desde aquí.
   los matices (CI/E2E sin corrida en GitHub, Cloudflare sin
   verificar, #7 sin cubrir) quedan registrados como límites,
   no como hechos.
+
+## 2026-12-01 — Rescate de la sesión vieja, prompt de continuidad y apertura de la sesión 3 (GrowData)
+
+- Rescate de la sesión vieja de Opus 5.5 (vías A, B y C),
+  completo el 1 dic. Vía C: el fork tiene exactamente 3 ramas
+  (master, propuesta-mejoras, gd-002/e-02-perdida-datos-
+  concurrente); nada WIP. Vía B: lectura del chat viejo
+  (mensajes 1-4, 6-8, 10-12, 22-24, 26, 29-32, 34-39; los
+  mensajes 15-21 nunca cargaron). Vía A: mensaje de
+  preservación 17:14, Opus respondió 17:27, commit de rescate
+  d501f18, punta propuesta-mejoras 41b9c9e (verificado por
+  conector). W1 (punto 7) salvado: simulacro de 394 líneas,
+  sql/04 corregido, dos corridas con datos pasaron. R2: 8
+  hallazgos (el ReDoS ya hecho por Dirsi). R3:
+  r3-afirmaciones.md (182 líneas). R4 NO existe. Excepción:
+  el segundo archivo del wrapper SIGINT no se encontró y no
+  se reconstruyó.
+- ReDoS en redactar() arreglado por Dirsi (19b1863/e1605ed,
+  1 dic): ruta de 16 KB 309,5 ms → 0,03 ms; 64 KB 5.661 ms →
+  0,12 ms; test de regresión en verde. No era uno de los 21
+  puntos de la propuesta.
+- 4 PRs de JulzCaste/growdata inspeccionados (1 dic 17:04–
+  17:10): #13 (23 archivos, 31 commits), #49 (10), #47 (1),
+  #40 (1); ninguno con conflictos, sin CI. Orden #13 → #40 →
+  #49 → #47; Julio autorizó fusionarlos. Procedimiento del
+  #13: export en Render + ALTER de la columna version +
+  merge + vigilar el sitio. Bloqueado: el login de Render
+  (la cuenta es de Julio; Antonio debe pedirle correo y
+  contraseña). El ALTER es un comando que corre Dirsi dentro
+  de Render, no algo que haya que pedirle a Julio.
+- Prompt de continuidad (sesión 3) armado con 6 agentes
+  (1 dic, 446 líneas, 6 secciones) y pusheado al fork
+  (70cf3f2, docs/mejoras/prompt-continuidad-sesion-3-
+  2026-12-01.md). Sesión nueva abierta por navegador
+  (tarea cf515a2d, Opus 5.5 Máx + Ultracode, 6 agentes hasta
+  estar estable). Antonio aprobó 17:42; la sección 4 queda
+  con voseo por decisión suya («Claude entenderá mientras
+  sea algo normal»).
+- Competidores destilados y entregados 1 dic (GrowDat y
+  GroweroApp): GroweroApp es el competidor real más cercano
+  (Cono Sur, ~20.000 instalaciones estimadas); prioridades de
+  absorción: diario de fotos, «qué toca hoy», VPD por etapa.
+- C-004 vence hoy (~1 dic): la papelera de Gmail debería
+  liberar los ~227 MB; sin verificar — queda pendiente de
+  comprobación, no se marca resuelta.
+- M1r: orden de Antonio de actualizar los sistemas (1 dic
+  17:44) / el LOG registra el 1 dic con rescate, prompt y
+  apertura de la sesión 3; MEMORY.md actualizado; la huella
+  se publica en este repo.
+- FI-candidato: no — no se registra aquí ningún fallo de
+  integración; el rescate y el prompt se verificaron contra
+  fuentes primarias (conector GitHub, archivos leídos de
+  primera mano).
+- refutación: revisión adversarial de los insumos por el
+  agente 6 (18 advertencias: 3 refutadas, 11 debilitadas,
+  3 resisten); el ensamblado se verificó por grep (446
+  líneas, 6 secciones, 3 correcciones aplicadas: punto 5
+  partido en dos, prioridades 409 y ?host= en MEDIA); la
+  sesión 3 no ha empezado a trabajar — su verificación
+  llega con el seguimiento.
