@@ -1140,3 +1140,76 @@ sin crear repos desde aquí.
   hallazgos redactados por C1 (sin autorización de Julio
   para el detalle), estados de lecciones justificados;
   0 hallazgos técnicos refutados.
+
+## 2026-11-30 — Ejecución de la propuesta de mejoras de GrowData (Lote 1 + Lote 2)
+
+- Encargo de Julio (30 nov, comunicado por Antonio 17:38):
+  «rienda suelta» para reparar todo lo de la propuesta de
+  mejoras FINAL de GrowData (21 puntos). Opus 5.5 ejecuta
+  la propuesta completa en el fork privado
+  mieresantonio/growdata-mieresantonio, rama propuesta-mejoras
+  desde 0e2efa2, con escalera Lote 1 → Lote 2 y regla de
+  parada a 60 min del final de la ventana (23:11).
+- Método: revisión inicial de 6 agentes (coordinador + 5
+  revisores + 1 adversarial, 23 ataques) → prompt final
+  (00-coordinador-prompt-final.md) → Opus 5.5 Máx en Claude
+  Code web, dirigido por Dirsi en el navegador → seguimiento
+  con 2 agentes por lote (coordinador + verificador), con
+  cron cada 30 min hasta el final de la ventana.
+- Alcance: 26 commits sobre 0e2efa2, punta 57c309c (30 nov
+  19:33); 21 puntos; 12 decisiones que solo Julio confirma
+  (Opus ejecuta la opción segura y la deja documentada).
+  Master intacto en 17145931; sin toques a producción ni
+  a Flow; migraciones solo como SQL separados sin aplicar.
+- Veredicto (seguimiento 02, 3 rondas de 2 agentes):
+  Lote 1 y Lote 2 CERRADOS y verificados. Todos los puntos
+  ejecutables están hechos: #1-A y #1-B, #2, #3, #4-chica,
+  #5, #6 (matiz: el workflow nunca corrió en GitHub), #8
+  (matiz: el 6/6 E2E es local), #9, #10, #11, #12 (matiz:
+  Cloudflare sin verificar), #13, #14, #15, #16, #17, #18,
+  #19, #20 fase 1, #21. #7 (respaldos) no quedó cubierto
+  en esta tanda: es decisión de Julio.
+- Hallazgos extra (fuera de propuesta, verificados): el
+  PIN tenía un bug que solo aceptaba el texto literal
+  «dddddd» (`/^d{6}$/` sin barra, en perfil.js); el
+  arranque de la base ejecutaba todo el esquema en una
+  sola transacción (deadlocks en T10), corregido
+  dividiendo el DDL por sentencia.
+- Verificación del verde: el «206/206 con T10» consta
+  como afirmación de Opus en sus commits; la re-ejecución
+  independiente queda pendiente de un entorno con
+  PostgreSQL. El código y los tests se leyeron de primera
+  mano y son correctos; el test del lector de boletas se
+  re-ejecutó aquí: 5/5 en verde. CI/E2E sin corrida en
+  GitHub: la primera corrida real llega con el PR.
+- Lección 1 — El tope de sesión es el cuello de botella
+  real (30 nov, observado). La meta del 90% semanal de
+  Claude Pro no se alcanzó (32% a las 19:16) porque el
+  tope de sesión de 5 h limita el ritmo de gasto, no la
+  cuota semanal. Regla: siempre Opus 5.5 Máx + Ultracode
+  para exprimir cada sesión.
+- Lección 2 — Evitar gastar como antes (30 nov, orden de
+  Antonio). No lanzar sesiones ni flotas que no pueden
+  producir la respuesta: el pre-vuelo verifica que los
+  agentes pueden leer las fuentes (una llamada API / un
+  raw / un ls-remote) antes de lanzar. La noche del v4
+  quemó ~35M de tokens sin producir nada.
+- Lección 3 — El trabajo no depende de la memoria de la
+  sesión (30 nov, observado). El contexto de Opus llegó
+  al 86% del tope de 1M y se compactó automáticamente al
+  11%; el tope no se puede subir. La continuidad la dan
+  la rama (push tras cada punto) y el archivo de progreso,
+  no la sesión.
+- M1r: orden de Antonio de actualizar los sistemas y dejar
+  huella en mundo-dirsi (30 nov 20:25) / la ejecución de
+  la propuesta queda registrada en este log con sus cifras
+  y lecciones; el informe final de Opus y las 12 decisiones
+  de Julio quedan pendientes.
+- FI-candidato: no — no se registra aquí ningún fallo de
+  integración; las lecciones son operativas y ya quedan en
+  MEMORY.md y AGENTS.md.
+- refutación: revisión por 2 agentes por ronda (hechos;
+  presentación) — 3 rondas, 0 refutaciones del diagnóstico;
+  los matices (CI/E2E sin corrida en GitHub, Cloudflare sin
+  verificar, #7 sin cubrir) quedan registrados como límites,
+  no como hechos.
